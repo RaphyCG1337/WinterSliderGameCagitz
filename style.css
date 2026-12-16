@@ -1,0 +1,203 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background: #222;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 500px;
+    height: 100vh;
+    overflow: hidden;
+    background: lightblue;
+}
+
+#bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0; /* Hintergrund ganz nach hinten */
+    pointer-events: none;
+}
+
+#player {
+    position: absolute;
+    width: 110px;
+    height: 140px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-image: url(IMG/Erkan.png);
+    background-size: cover;
+}
+
+.item {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-image: url("IMG/Item_good.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.item.cube {
+    background-image: url("IMG/Item_bad.png");
+}
+#lives {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: solid white 3px;
+    z-index: 10; /* Über dem Video */
+    min-width: 120px; /* damit die Herzen Platz haben */
+    padding: 4px 10px;
+    color: white;
+    font-size: 1.4rem;
+    text-align: center;
+}
+#score {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    border: solid white 3px;
+    z-index: 10; /* Über dem Hintergrundvideo (#bg-video hat z-index: 1) */
+    padding: 4px 10px;
+    color: white;
+    font-family: sans-serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+#game-over {
+    position: absolute;
+    inset: 0;
+    z-index: 20; /* Höher als #bg-video (1), .item / #player (5) und #score / #lives (10) */
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+#game-over h2 {
+    font-size: 2.5rem;
+    margin: 0 0 12px 0;
+    color: #ff4d4d;
+}
+
+#game-over p {
+    font-size: 1.3rem;
+    margin: 1%;
+}
+
+#game-over button {
+    padding: 3%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 2px;
+    background-color: #fb0000;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+#game-over button:active {
+    transform: scale(0.97);
+}
+
+#mute-btn {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    background-color: #c8102e;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 15;
+    padding: 0;
+    user-select: none;
+}
+
+#mute-btn:active {
+    transform: translate(calc(-50% + 2px), 2px);
+    box-shadow: 3px 3px 0px #7a091b;
+}
+
+/* Durchgestrichen-Zustand, wenn gemutet */
+#mute-btn.muted {
+    background-color: #8f1d2c;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#mute-btn.muted::after {
+    content: "";
+    position: absolute;
+    width: 65%;
+    height: 3px;
+    background-color: white;
+    transform: rotate(-45deg);
+    border-radius: 2px;
+}
+#start-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    background: rgba(12, 18, 36, 0.88);
+    backdrop-filter: blur(4px);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    font-family: sans-serif;
+}
+
+#start-screen h1 {
+    font-size: 2.6rem;
+    margin: 0 0 14px 0;
+    color: #ffd166;
+    text-shadow: 0 3px 0 #7a091b;
+}
+
+#start-screen p {
+    max-width: 340px;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    margin: 0 0 26px 0;
+    color: #f1f5f9;
+}
+
+#start-btn {
+    padding: 14px 36px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background-color: #c8102e;
+    box-shadow: 0 5px 0 #7a091b;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+}
+
+#start-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #7a091b;
+}

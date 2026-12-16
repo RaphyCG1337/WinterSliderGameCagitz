@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fangspiel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="start-screen">
+    <h1>Kakaojagd</h1>
+    <p>Sammle so viele Kakaotassen wie möglich und weiche den grünen Brühen aus – sie kosten dich ein Leben!</p>
+    <button id="start-btn" type="button">Start</button>
+    </div>
+    
+    <div id="game">
+        <video id="bg-video" autoplay muted loop playsinline>
+            <source src="IMG/CozyBg.mp4" type="video/mp4">
+        </video>
+
+        <audio id="bg-music" src="Audio/Music.mp3" loop preload="auto"></audio>
+
+        <div id="hud">
+            <div id="score">Punkte: 0</div>
+            <button id="mute-btn" aria-label="Musik stummschalten">♪</button>
+            <div id="lives">❤️❤️❤️</div>
+        </div>
+        <div id="player"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
