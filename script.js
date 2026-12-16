@@ -18,10 +18,8 @@ function startGame() {
         startScreen.style.display = "none";
     }
 
-    // Musik direkt beim Starten freischalten/abspielen
     startMusic();
 
-    // Ersten Item-Spawn starten
     clearTimeout(spawnTimeout);
     spawnTimeout = setTimeout(spawnItem, spawnDelay);
 }
@@ -33,9 +31,8 @@ if (startBtn) {
     });
 }
 
-// Soundeffekt für jedes eingesammelte/berührte Item
 const collectSound = new Audio("Audio/collect.mp3");
-const loserSound = new Audio("Audio/loser.mp3"); // Pfad ggf. auf "IMG/loser.mp3" oder "loser.mp3" anpassen
+const loserSound = new Audio("Audio/loser.mp3"); 
 collectSound.preload = "auto";
 loserSound.preload = "auto";
 
@@ -53,8 +50,6 @@ function startMusic() {
         musicStarted = true;
     }).catch(() => {});
 }
-
-// Startet sofort, sobald der Spieler den Finger aufsetzt oder bewegt
 window.addEventListener("touchstart", startMusic, { passive: true });
 window.addEventListener("touchend", startMusic, { passive: true });
 window.addEventListener("click", startMusic);
@@ -65,7 +60,6 @@ let isGameOver = false;
 let moodTimeout = null;
 let spawnTimeout = null;
 
-// Schwierigkeitsgrad-Werte (werden mit der Zeit schrittweise schwerer)
 let fallSpeed = 5;
 let spawnDelay = 1000;
 let cubeChance = 0.25;
@@ -93,7 +87,6 @@ function setPlayerMood(imagePath, duration = 1000) {
     }, duration);
 }
 
-// Alle 3 Sekunden Schwierigkeit leicht anziehen
 const difficultyInterval = setInterval(() => {
     if (isGameOver) {
         clearInterval(difficultyInterval);
